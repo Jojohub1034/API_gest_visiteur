@@ -4,6 +4,8 @@ using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.UseUrls("http://0.0.0.0:5000");
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -35,10 +37,10 @@ using (var scope = app.Services.CreateScope())
 }
 // Configure the HTTP request pipeline.
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
+app.UseCors("AndroidPolicy");
 app.MapControllers();
 if (app.Environment.IsDevelopment())
 {

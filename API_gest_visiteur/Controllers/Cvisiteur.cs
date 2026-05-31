@@ -8,7 +8,7 @@ using API_gest_visiteur.Models;
 namespace VisiteurApp.API.Controllers
 {
     [ApiController]
-    [Route("visiteurs")]
+    [Route("api/[controller]")]
     public class VisiteursController : ControllerBase
     {
         private readonly Appdbcontext database;
